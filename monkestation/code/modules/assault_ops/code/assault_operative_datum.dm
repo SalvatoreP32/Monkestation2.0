@@ -33,6 +33,11 @@
 	/// A link to our team monitor, used to track keycards.
 	var/datum/component/team_monitor/monitor
 
+	/// The amount of discounts that the team get
+	var/discount_team_amount = 5
+	/// The amount of limited discounts that the team get
+	var/discount_limited_amount = 10
+
 /datum/antagonist/assault_operative/Destroy()
 	QDEL_NULL(monitor)
 	return ..()
@@ -65,9 +70,29 @@
 	. = ..()
 	equip_operative()
 	forge_objectives()
+	owner.current.add_personality(/datum/personality/callous)
 	if(send_to_spawnpoint)
 		move_to_spawnpoint()
 	give_alias()
+
+	var/datum/component/uplink/uplink = owner.find_syndicate_uplink(preferred_flag = UPLINK_ALL_SYNDIE_OPS)
+	if(uplink)
+		var/datum/team/assault_operatives/assault_team = get_team()
+		if(!assault_team.team_discounts)
+			var/list/uplink_items = list()
+			for(var/datum/uplink_item/item as anything in SStraitor.uplink_items)
+				if(!item.item || item.cant_discount || !(item.purchasable_from & uplink.uplink_handler.uplink_flag) || item.cost <= 1)
+					continue
+				if(!length(item.restricted_roles) && !length(item.restricted_species))
+					uplink_items += item
+					continue
+				if((uplink.uplink_handler.assigned_role in item.restricted_roles) || (uplink.uplink_handler.assigned_species in item.restricted_species))
+					uplink_items += item
+					continue
+			assault_team.team_discounts = list()
+			assault_team.team_discounts += create_uplink_sales(discount_team_amount, /datum/uplink_category/discount_team_gear, -1, uplink_items)
+			assault_team.team_discounts += create_uplink_sales(discount_limited_amount, /datum/uplink_category/limited_discount_team_gear, 1, uplink_items)
+		uplink.uplink_handler.extra_purchasable += assault_team.team_discounts
 
 /datum/antagonist/assault_operative/create_team(datum/team/assault_operatives/new_team)
 	if(!new_team)
@@ -205,6 +230,7 @@
 /datum/team/assault_operatives
 	/// Our core objective, it's obviously goldeneye.
 	var/core_objective = /datum/objective/goldeneye
+	var/list/team_discounts
 
 /datum/team/assault_operatives/proc/update_objectives()
 	if(core_objective)
