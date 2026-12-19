@@ -1,12 +1,12 @@
 /**
- * ASSAULT OPERATIVE ANTAG DATUM
+ * STEALTH OPERATIVE ANTAG DATUM
  */
 
 /datum/antagonist/assault_operative
 	name = ROLE_ASSAULT_OPERATIVE
 	job_rank = ROLE_ASSAULT_OPERATIVE
-	roundend_category = "assault operatives"
-	antagpanel_category = "Assault Operatives"
+	roundend_category = "stealth operatives"
+	antagpanel_category = "Stealth Operatives"
 	antag_hud_name = "synd"
 	antag_moodlet = /datum/mood_event/focused
 	show_to_ghosts = TRUE
@@ -27,7 +27,7 @@
 	//If not assigned a team by default ops will try to join existing ones, set this to TRUE to always create new team.
 	var/always_new_team = FALSE
 	var/spawn_text = "Your mission is to assault NTSS13 and get all of the GoldenEye keys that you can from the heads of staff that reside there. \
-	Use your pinpointer to locate these after you have extracted the GoldenEye key from the head of staff. It will be sent in by droppod. \
+	It will appear at the interrogator after it has been extracted from the head of staff. \
 	You must then upload the key to the GoldenEye upload terminal on this GoldenEye station. After you have completed your mission, \
 	The GoldenEye defence network will fall, and we will gain access to Nanotrasen's military systems. Good luck agent."
 	/// A link to our team monitor, used to track keycards.
@@ -57,7 +57,7 @@
 
 /datum/antagonist/assault_operative/greet()
 	owner.current.playsound_local(get_turf(owner.current), 'monkestation/code/modules/assault_ops/sound/assault_operatives_greet.ogg', 30, 0, use_reverb = FALSE)
-	to_chat(owner, span_big("You are an assault operative!"))
+	to_chat(owner, span_big("You are a stealth operative!"))
 	to_chat(owner, span_red(spawn_text))
 	owner.announce_objectives()
 
@@ -199,7 +199,7 @@
 	return finish_preview_icon(final_icon)
 
 /**
- * ASSAULT OPERATIVE TEAM DATUM
+ * STEALTH OPERATIVE TEAM DATUM
  */
 
 /datum/team/assault_operatives
@@ -227,30 +227,30 @@
 
 /datum/team/assault_operatives/roundend_report()
 	var/list/parts = list()
-	parts += "<span class='header'>Assault Operatives:</span>"
+	parts += "<span class='header'>Stealth Operatives:</span>"
 
 	switch(get_result())
 		if(ASSAULT_RESULT_WIN)
-			parts += span_greentext("Assault Operatives Major Victory!")
-			parts += "<B>The Assault Operatives have successfully subverted and activated GoldenEye, and they all survived!</B>"
+			parts += span_greentext("Stealth Operatives Major Victory!")
+			parts += "<B>The Stealth Operatives have successfully subverted and activated GoldenEye, and they all survived!</B>"
 		if(ASSAULT_RESULT_PARTIAL_WIN)
-			parts += span_greentext("Assault Operatives Minor Victory!")
-			parts += "<B>The Assault Operatives have successfully subverted and activated GoldenEye, but only some survived!</B>"
+			parts += span_greentext("Stealth Operatives Minor Victory!")
+			parts += "<B>The Stealth Operatives have successfully subverted and activated GoldenEye, but only some survived!</B>"
 		if(ASSAULT_RESULT_HEARTY_WIN)
-			parts += span_greentext("Assault Operatives Hearty Victory!")
-			parts += "<B>The Assault Operatives have successfully subverted and activated GoldenEye, but they all died!</B>"
+			parts += span_greentext("Stealth Operatives Hearty Victory!")
+			parts += "<B>The Stealth Operatives have successfully subverted and activated GoldenEye, but they all died!</B>"
 		if(ASSAULT_RESULT_LOSS)
 			parts += span_redtext("Crew Victory!")
-			parts += "<B>The Research Staff of [station_name()] have killed all of the assault operatives and stopped them activating GoldenEye!</B>"
+			parts += "<B>The Research Staff of [station_name()] have killed all of the stealth operatives and stopped them activating GoldenEye!</B>"
 		if(ASSAULT_RESULT_STALEMATE)
 			parts += "<span class='neutraltext big'>Stalemate!</span>"
-			parts += "<B>The assault operatives have failed to activate GoldenEye and are still alive!</B>"
+			parts += "<B>The stealth operatives have failed to activate GoldenEye and are still alive!</B>"
 		else
 			parts += "<span class='neutraltext big'>Neutral Victory</span>"
 			parts += "<B>Mission aborted!</B>"
 	parts += span_redtext("GoldenEye keys uploaded: [GLOB.goldeneye.uploaded_keys]/[GLOB.goldeneye.required_keys]")
 
-	var/text = "<br><span class='header'>The assault operatives were:</span>"
+	var/text = "<br><span class='header'>The stealth operatives were:</span>"
 	text += printplayerlist(members)
 	text += "<br>"
 
@@ -274,7 +274,7 @@
 		return ASSAULT_RESULT_STALEMATE
 
 /**
- * ASSAULT OPERATIVE JOB TYPE
+ * STEALTH OPERATIVE JOB TYPE
  */
 /datum/job/assault_operative
 	title = ROLE_ASSAULT_OPERATIVE
